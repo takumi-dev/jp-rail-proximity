@@ -8,6 +8,10 @@ Look up the lines closest to a property or check whether any track lies within a
 
 Compare the nearest line with the list of tracks within 500 meters of the property.
 
+Compare distances to the tracks of each line. Station entrances can be farther away. Select **スマホ幅の要約を見る** for a narrow preview of up to three results. Switch back for all fields.
+
+<img src="docs/views/compact.svg" width="360" alt="線路までの距離 · jp-rail-proximity">
+
 ## Quick start
 
 The standalone HTML demo works offline. A standalone preview archive includes the data. For a regular local build, pass both tarballs as shown below. After publication npm resolves `@takumi_dev/jp-rail-data` automatically.
