@@ -2,7 +2,7 @@
 
 Run npm ci, edit src, add a public API test, then run npm test and npm run demo. Include regenerated docs. Never submit personal coordinates, private listings or credentials.
 
-To regenerate geometry run python3 tool/rail.py /path/to/N02-25_GML.zip. Review attribution before updating the pinned archive.
+The shared snapshot comes from `@takumi_dev/jp-rail-data`. Before its first registry release, run `npm cache add /path/to/takumi_dev-jp-rail-data-0.1.0.tgz` before `npm ci`. Update the pinned dependency and lockfile together and regenerate the standalone demo. Keep the data notice in sync.
 
 ## Good first issue
 

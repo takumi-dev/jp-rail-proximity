@@ -1,4 +1,4 @@
-import { packed } from './rail-data.js';
+import { packed } from '@takumi_dev/jp-rail-data';
 import {
   checkPoint,
   meters,
@@ -108,7 +108,7 @@ export function createRailIndex(sections: readonly RailSection[]) {
           ? Infinity
           : positive(options.radiusMeters, true),
       limit = count(options.limit ?? 1);
-    const cos = scale(lat);
+    const cos = Math.abs(lat) === 90 ? 0 : scale(lat);
     const hits = new Map<string, RailHit>(),
       seen = new Set<number>();
     function visit(i: number) {
@@ -132,8 +132,9 @@ export function createRailIndex(sections: readonly RailSection[]) {
             ((lng - x) * cos * dx + (lat - y) * dy) / (dx * dx + dy * dy || 1),
           ),
         );
-        const a = x + f * (u - x),
-          b = y + f * dy;
+        // Preserve the input endpoint exactly for zero-radius searches.
+        const a = f === 1 ? u : x + f * (u - x),
+          b = f === 1 ? v : y + f * dy;
         const d = Math.hypot((a - lng) * cos, b - lat) * meters;
         if (
           d <= max &&
@@ -157,7 +158,7 @@ export function createRailIndex(sections: readonly RailSection[]) {
     overflow.forEach(visit);
     for (;;) {
       const h = radius / meters,
-        w = h / Math.max(1e-10, cos);
+        w = cos === 0 ? Infinity : h / cos;
       const full = w > 2 || h > 2;
       if (full) all.forEach(visit);
       else
