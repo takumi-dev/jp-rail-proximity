@@ -28,7 +28,7 @@
     "docs/views",
     "dist",
     "NOTICE.md",
-    "README.ja.md",
+    "README.en.md",
     "LICENSE"
   ],
   "scripts": {
@@ -38,6 +38,17 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@takumi_dev/jp-rail-data": "0.1.0"
+    "@takumi_dev/jp-rail-data": "0.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takumi-dev/jp-rail-proximity.git"
+  },
+  "homepage": "https://takumi-dev.github.io/jp-rail-proximity/",
+  "bugs": {
+    "url": "https://github.com/takumi-dev/jp-rail-proximity/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

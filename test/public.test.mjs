@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { railSections } from '@takumi_dev/jp-rail-data';
 import * as a from '../dist/index.js';
+test('データ取得関数 railSections はデータパッケージだけで公開する', () => {
+  assert.equal('railSections' in a, false);
+});
 test('nationwide snapshot', () => {
-  assert.equal(a.railSections().length, 21933);
+  assert.equal(railSections().length, 21933);
   assert.equal(
-    new Set(a.railSections().map((x) => x.operator + '/' + x.line)).size,
+    new Set(railSections().map((x) => x.operator + '/' + x.line)).size,
     596,
   );
-  assert.equal(a.nearestRailways(35.703, 139.57)[0].line, '中央線');
+  assert.equal(a.nearestRailways(35.7, 139.456)[0].line, '中央線');
 });
 test('midpoint, endpoint and cutoff', () => {
   const idx = a.createRailIndex([
@@ -31,7 +35,7 @@ test('midpoint, endpoint and cutoff', () => {
 test('invalid input and operator', () => {
   assert.throws(() => a.nearestRailways(NaN, 1));
   assert.throws(() => a.nearestRailways(1, 2, { radiusMeters: -1 }));
-  assert.ok(!a.isNearRailway(35.703, 139.57, 100, { operator: 'none' }));
+  assert.ok(!a.isNearRailway(35.7, 139.456, 100, { operator: 'none' }));
 });
 
 test('deduplicate by operator and line', () => {
@@ -76,4 +80,45 @@ test('grid boundary includes both operators for an exact tie', () => {
     line:'X',operator,coordinates:[[139,35],[139.05,35]],
   })));
   assert.deepEqual(index.nearestRailways(35,139.05,{radiusMeters:0,limit:2}).map(x=>x.operator),['A','B']);
+});
+
+test('direction points from the query to the nearest track in all eight sectors', () => {
+  const offsets = [[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
+  const labels = ['北','北東','東','南東','南','南西','西','北西'];
+  for (const [i, [x,y]] of offsets.entries()) {
+    const [hit] = track([[x,y],[2*x,2*y]])(0,0);
+    assert.equal(hit.bearingDegrees, i * 45);
+    assert.equal(hit.direction, labels[i]);
+  }
+});
+
+test('bearing uses the perpendicular foot and does not depend on track order', () => {
+  for (const path of [[[139,35],[140,35]], [[140,35],[139,35]]]) {
+    const near = track(path);
+    const [hit] = near(35.001,139.5);
+    assert.equal(hit.bearingDegrees,180);
+    assert.equal(hit.direction,'南');
+    const [onTrack] = near(35,139.5);
+    assert.equal(onTrack.bearingDegrees,null);
+    assert.equal(onTrack.direction,null);
+  }
+});
+
+test('bearing scales longitude, wraps at north and is undefined at a pole', () => {
+  const [ne] = track([[0.002,60.001],[0.004,60.002]])(60,0);
+  assert.ok(Math.abs(ne.bearingDegrees - 45) < 1e-8);
+  assert.equal(ne.direction,'北東');
+  const [north] = track([[-0.001,0.01],[-0.002,0.02]])(0,0);
+  assert.ok(north.bearingDegrees > 350 && north.bearingDegrees < 360);
+  assert.equal(north.direction,'北');
+  const [polar] = track([[0,89],[1,89]])(90,0);
+  assert.equal(polar.bearingDegrees,null);
+  assert.equal(polar.direction,null);
+});
+
+test('bundled results retain their own direction after sorting and limiting', () => {
+  const hits = a.nearestRailways(35.7,139.456,{limit:2});
+  assert.deepEqual(hits.map(h=>h.direction), ['南','東']);
+  assert.equal(hits[0].line,'中央線');
+  assert.ok(Math.abs(hits[0].bearingDegrees - 178.25) < 0.1);
 });

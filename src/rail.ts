@@ -1,4 +1,5 @@
-import { packed } from '@takumi_dev/jp-rail-data';
+import { railSections, type Position, type RailSection } from '@takumi_dev/jp-rail-data';
+export type { Position, RailSection };
 import {
   checkPoint,
   meters,
@@ -7,12 +8,6 @@ import {
   count,
   type Point,
 } from './geo.js';
-export type Position = readonly [longitude: number, latitude: number];
-export interface RailSection {
-  operator: string;
-  line: string;
-  coordinates: readonly Position[];
-}
 export interface RailFilter {
   operator?: string;
   line?: string;
@@ -22,43 +17,18 @@ export interface SearchOptions extends RailFilter {
   radiusMeters?: number;
   limit?: number;
 }
+const directions = ['北', '北東', '東', '南東', '南', '南西', '西', '北西'] as const;
+export type Direction = (typeof directions)[number];
 export interface RailHit extends Point {
   operator: string;
   line: string;
   distanceMeters: number;
+  /** 検索地点から線路上の最近点への方位角。北を0度として時計回り。 */
+  bearingDegrees: number | null;
+  /** 最近点と重なる場合や極点では方角を定義できない。 */
+  direction: Direction | null;
   sectionIndex: number;
   segmentIndex: number;
-}
-let data: RailSection[] | undefined;
-/** Coordinates use GeoJSON order. Treat the shared snapshot as immutable. */
-export function railSections(): readonly RailSection[] {
-  if (!data) {
-    const [lines, paths] = JSON.parse(packed) as [
-      [string, string][],
-      [number, string][],
-    ];
-    data = paths.map(([i, s]) => {
-      let offset = 0,
-        x = 0,
-        y = 0;
-      function delta() {
-        let n = 0,
-          shift = 0,
-          b;
-        do {
-          b = s.charCodeAt(offset++) - 63;
-          n |= (b & 31) << shift;
-          shift += 5;
-        } while (b >= 32);
-        return (n >>> 1) ^ -(n & 1);
-      }
-      const coordinates: Position[] = [];
-      while (offset < s.length)
-        coordinates.push([(x += delta()) / 1e5, (y += delta()) / 1e5]);
-      return { operator: lines[i][0], line: lines[i][1], coordinates };
-    });
-  }
-  return data;
 }
 export function accepts(section: RailSection, options: RailFilter) {
   return (
@@ -109,7 +79,7 @@ export function createRailIndex(sections: readonly RailSection[]) {
           : positive(options.radiusMeters, true),
       limit = count(options.limit ?? 1);
     const cos = Math.abs(lat) === 90 ? 0 : scale(lat);
-    const hits = new Map<string, RailHit>(),
+    const hits = new Map<string, Omit<RailHit, 'bearingDegrees' | 'direction'>>(),
       seen = new Set<number>();
     function visit(i: number) {
       if (seen.has(i)) return;
@@ -176,7 +146,16 @@ export function createRailIndex(sections: readonly RailSection[]) {
         radius >= max ||
         (sorted.length >= limit && sorted[limit - 1].distanceMeters <= radius)
       )
-        return sorted.slice(0, limit);
+        return sorted.slice(0, limit).map(hit => {
+          if (hit.distanceMeters === 0 || cos === 0)
+            return { ...hit, bearingDegrees: null, direction: null };
+          // 距離計算と同じ平面上で東西・南北の差を求め、北を基準にする。
+          const east = (hit.lng - lng) * cos;
+          const north = hit.lat - lat;
+          const bearingDegrees = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
+          const direction = directions[Math.round(bearingDegrees / 45) % 8];
+          return { ...hit, bearingDegrees, direction };
+        });
       radius = Math.min(radius * 2, max);
     }
   }

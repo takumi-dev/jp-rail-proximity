@@ -2,7 +2,7 @@
 (() => {
   const byId = (id) => document.getElementById(id);
   const target = byId('rows') || byId('list') || byId('results');
-  const title = '線路までの距離';
+  const title = '線路までの距離と方角';
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.style.cssText =
