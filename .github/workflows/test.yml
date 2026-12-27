@@ -17,8 +17,8 @@ jobs:
       # The reviewed data tarball is also available on GitHub before npm publication.
       - name: Cache exact shared railway snapshot
         run: |
-          curl -fsSL --retry 2 https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.0/takumi_dev-jp-rail-data-0.2.0.tgz -o "$RUNNER_TEMP/jp-rail-data.tgz"
-          echo "e69c9400a985a610a36983bbb7781e481d9eecddc60da56dededa1d7caca883b  $RUNNER_TEMP/jp-rail-data.tgz" | sha256sum -c -
+          curl -fsSL --retry 2 https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.1/jp-rail-data-0.2.1.tgz -o "$RUNNER_TEMP/jp-rail-data.tgz"
+          echo "dff9c321e0adc9a47334dd3d7fed7f44f8e9a56d21f3028c1d42eb26f25de465  $RUNNER_TEMP/jp-rail-data.tgz" | sha256sum -c -
           npm cache add "$RUNNER_TEMP/jp-rail-data.tgz" --ignore-scripts
       - run: npm ci --prefer-offline
       - run: npm test

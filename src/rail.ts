@@ -1,4 +1,4 @@
-import { railSections, type Position, type RailSection } from '@takumi_dev/jp-rail-data';
+import { railSections, type Position, type RailSection } from 'jp-rail-data';
 export type { Position, RailSection };
 import {
   checkPoint,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { railSections } from '@takumi_dev/jp-rail-data';
+import { railSections } from 'jp-rail-data';
 import * as a from '../dist/index.js';
 test('データ取得関数 railSections はデータパッケージだけで公開する', () => {
   assert.equal('railSections' in a, false);

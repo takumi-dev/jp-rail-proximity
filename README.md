@@ -20,7 +20,7 @@
 
 ## 使い方
 
-[docs/index.html](docs/index.html) はブラウザで開くだけで試せます。アプリに導入すると、共通データ `@takumi_dev/jp-rail-data` も自動でインストールされます。
+[docs/index.html](docs/index.html) はブラウザで開くだけで試せます。アプリに導入すると、共通データ `jp-rail-data` も自動でインストールされます。
 
 ```sh
 npm install jp-rail-proximity
@@ -29,7 +29,7 @@ npm install jp-rail-proximity
 npm未公開の間は[GitHub Releases](https://github.com/takumi-dev/jp-rail-proximity/releases/tag/v0.1.0)の配布物を使用できます。共通データv0.2.0も同じコマンドで指定します。
 
 ```sh
-npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.0/takumi_dev-jp-rail-data-0.2.0.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.0/jp-rail-proximity-0.1.0.tgz
+npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.1/jp-rail-data-0.2.1.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.1/jp-rail-proximity-0.1.1.tgz
 ```
 
 物件から500m以内の路線を最大3件表示します。該当する路線がない場合は空の検索結果として扱います。
@@ -111,7 +111,7 @@ console.log(accepts(sections[0], filter), hit?.line, hit?.distanceMeters, hit?.d
 
 ## データと精度
 
-全国の線路の座標列を直接取得するには、[jp-rail-data の使い方（`railSections()`）](https://github.com/takumi-dev/jp-rail-data#使い方)をご覧ください。この関数は `@takumi_dev/jp-rail-data` からインポートします。
+全国の線路の座標列を直接取得するには、[jp-rail-data の使い方（`railSections()`）](https://github.com/takumi-dev/jp-rail-data#使い方)をご覧ください。この関数は `jp-rail-data` からインポートします。
 
 全国21,933区間、事業者と路線名の組合せ596件。座標配列は経度・緯度順です。共有データは読み取り専用として扱ってください。
 

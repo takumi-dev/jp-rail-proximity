@@ -20,7 +20,7 @@ Compare distances to the tracks of each line. Station entrances can be farther a
 
 ## Quick start
 
-Open [the demo](docs/index.html) in a browser to try it offline. npm installs `@takumi_dev/jp-rail-data` automatically with this package.
+Open [the demo](docs/index.html) in a browser to try it offline. npm installs `jp-rail-data` automatically with this package.
 
 ```sh
 npm install jp-rail-proximity
@@ -29,7 +29,7 @@ npm install jp-rail-proximity
 Until npm publication, install the exact GitHub release archives together:
 
 ```sh
-npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.0/takumi_dev-jp-rail-data-0.2.0.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.0/jp-rail-proximity-0.1.0.tgz
+npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.1/jp-rail-data-0.2.1.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.1/jp-rail-proximity-0.1.1.tgz
 ```
 
 Build a property summary with up to three lines within 500 meters and handle an empty result.
@@ -109,7 +109,7 @@ console.log(accepts(sections[0], filter), hit?.line, hit?.distanceMeters, hit?.d
 
 ## Scope and accuracy
 
-For all track coordinates, import `railSections()` from `@takumi_dev/jp-rail-data`. See the [jp-rail-data usage example](https://github.com/takumi-dev/jp-rail-data/blob/main/README.en.md#usage).
+For all track coordinates, import `railSections()` from `jp-rail-data`. See the [jp-rail-data usage example](https://github.com/takumi-dev/jp-rail-data/blob/main/README.en.md#usage).
 
 21,933 sections across 596 operator/line pairs. Geometry arrays use [longitude, latitude]. Treat the shared snapshot as read-only.
 

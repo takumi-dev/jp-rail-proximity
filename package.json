@@ -1,6 +1,6 @@
 {
   "name": "jp-rail-proximity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "devDependencies": {
     "typescript": "5.9.3"
@@ -38,7 +38,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@takumi_dev/jp-rail-data": "0.2.0"
+    "jp-rail-data": "0.2.1"
   },
   "repository": {
     "type": "git",
