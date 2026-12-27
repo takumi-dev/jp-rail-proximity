@@ -26,10 +26,10 @@
 npm install jp-rail-proximity
 ```
 
-npm未公開の間は[GitHub Releases](https://github.com/takumi-dev/jp-rail-proximity/releases/tag/v0.1.0)の配布物を使用できます。共通データv0.2.0も同じコマンドで指定します。
+npmの代わりに[GitHub Releases](https://github.com/takumi-dev/jp-rail-proximity/releases/tag/v0.1.2)の配布物を使用する場合は、共通データv0.2.1も同じコマンドで指定します。
 
 ```sh
-npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.1/jp-rail-data-0.2.1.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.1/jp-rail-proximity-0.1.1.tgz
+npm install https://github.com/takumi-dev/jp-rail-data/releases/download/v0.2.1/jp-rail-data-0.2.1.tgz https://github.com/takumi-dev/jp-rail-proximity/releases/download/v0.1.2/jp-rail-proximity-0.1.2.tgz
 ```
 
 物件から500m以内の路線を最大3件表示します。該当する路線がない場合は空の検索結果として扱います。
